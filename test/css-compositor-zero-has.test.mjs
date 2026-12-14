@@ -869,7 +869,7 @@ test('MRI Top 3 & PR #193 CSS decoupling: 0 universal * selectors in style.css &
 
   // .no-transitions session-switch freeze preserves explicit tag list without *
   assert.ok(
-    styleCss.includes('html[data-ag-cs-style]:not(#_) :is(.no-transitions,.no-transitions :is(div,span,p,a,button,svg,path,circle,section,article,aside,header,footer,main,nav,ul,ol,li,pre,code,input,textarea,select,label,img,canvas,table,tr,td,th,kbd)){transition:none!important;animation:none!important}'),
+    styleCss.includes('html[data-ag-cs-style]:not(#_) :is(.no-transitions,.no-transitions :is(div,span,p,a,button,svg,path,circle,section,article,aside,header,footer,main,nav,ul,ol,li,pre,code,input,textarea,select,label,img,canvas,table,tr,td,th,kbd)){transition:none!important}'),
     'style.css .no-transitions freeze must enumerate explicit tags with 0 universal *'
   );
 
