@@ -1788,7 +1788,8 @@ if (hb) dirtyAddedRoots.add(el);
       ((lastFmCv && formalConv !== lastFmCv && prevDetached) ||
         (ci && lastFormalCascadeId && ci !== lastFormalCascadeId && (!lastFmCv || formalConv === lastFmCv || prevDetached)))
     );
-    const cidSwitched = !!(formalConv && ci !== lastFormalCascadeId && (ci || lastFormalCascadeId));
+    const isPaneFocusShift = !!(lastFmCv && formalConv && formalConv !== lastFmCv && !prevDetached);
+    const cidSwitched = !!(formalConv && !isPaneFocusShift && ci !== lastFormalCascadeId && (ci || lastFormalCascadeId));
     const ae = !isFullSync && !inHome && !!formalConv && (!hs.wasInFormalConv || sw);
     const homeComposerSampled = inHome && (flags.f || flags.r || flags.c) ? (sc.sampleHomeComposerRect?.(), true) : false;
     const convInputRect = hs.routeInitialized && hs.wasInHome && !inHome && formalConv && isMotionUltra() && !sc.isEntryMotionSuppressed?.() ? rc(qs(formalConv, S_IB) || qsD(S_IB)) : null;

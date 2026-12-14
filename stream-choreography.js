@@ -791,29 +791,8 @@ states.push([r, run]);
       clrAnims();
       trackA(wa((convDipEl = row), [K1, kf(0, 1, .988, .78)], 90, SP, 'forwards'));
     };
-    const prepareConvSwitchExit = (row) => {
-      const c = activeVp(row);
-      if (!c) return;
-      const w = c[0], dr = c[1], seq = ++convSwapSeq, y = dr * -22;
-      convDipEl = null; convSwapExitTm = cT(convSwapExitTm); clrAnims();
-      trackA(onAnimDone(wa(w, [K1, kf(0, y * 0.6, 1, .92)], 150, 'cubic-bezier(.4,0,1,1)', 'forwards'), 'conv-swap-exit'));
-      convSwapExitTm = ST(() => {
-        convSwapExitTm = 0;
-        if (seq !== convSwapSeq || isDestroyed()) return;
-        clrAnims();
-        if (isConn(w)) onAnimDone(wa(w, [{ opacity: .92 }, K1], 160, 'ease-out'), 'conv-swap-recover');
-      }, 380);
-    };
-    const triggerSplitTransition = (splitEl, toDual) => {
-      clrAnims(splitAnims);
-      if (!toDual) return;
-      const ks = splitEl?.children, n = ks?.length || 0;
-      if (n < 2 || !canGpuMotion() || suppressEntryMotionUntil > nowOf()) return;
-      const l = ks[0], r = ks[n - 1], s = n > 2 ? ks[1] : null, hs = [];
-      if (r && r !== l) hs.push(trackA(wa(r, [kf(32, 0, 1, 0), K1], 240, SP, 'backwards'), splitAnims));
-      if (s) hs.push(trackA(wO(s, 180), splitAnims));
-      deferPlay(hs, splitAnims);
-    };
+    const prepareConvSwitchExit = () => {};
+    const triggerSplitTransition = () => { clrAnims(splitAnims); };
     const markFreshSentBubble = (conv) => {
       if (!conv || !canGpuMotion()) return false;
       const bs = qsa(conv, S_UMB), last = bs[bs.length - 1];
@@ -854,8 +833,7 @@ states.push([r, run]);
         const fromRect = lr ? { left: lr.left + sbRect.rx, top: lr.top + sbRect.ry - st, width: sbRect.width, height: sbRect.height } : sbRect;
         const dir = selIdx < sbIndex ? 'down' : 'up';
         const vps = AF(qsa(d, S_VP)).filter((vp) => !isSub(vp));
-        const matchedVp = curCid ? vps.find((vp) => ga(closestOf(vp, '[data-cascade-id]'), 'data-cascade-id') === curCid) : null;
-        const targets = vps.length > 1 ? [] : (matchedVp ? [matchedVp] : vps);
+        const targets = [];
         if (isMotionStandardOrUltra()) {
           rmAll(d, '.ag-cs-sidebar-glide-pill');
           const pill = mkOv(d, 'ag-cs-sidebar-glide-pill');

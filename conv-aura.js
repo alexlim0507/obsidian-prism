@@ -344,7 +344,8 @@ function sync(preserveCache = false) {
       }
       obsRo(a, seatParent, stage);
       if (stage) syncRect(a, sameStage);
-      if (!canDeferRelayout) { if (reW > 0 && reH > 0 && a.applySize) a.applySize(reW, reH); else a.relayout?.(); }
+      const nearSame = sameStage && !a.backingReleased && a.width > 0 && a.height > 0 && ab(reW - a.width) <= 2 && ab(rd(reH * CONV_AURA_HEIGHT_RATIO) - a.height) <= 2;
+      if (!canDeferRelayout && !nearSame) { if (reW > 0 && reH > 0 && a.applySize) a.applySize(reW, reH); else a.relayout?.(); }
       a.wasRunning = runRe; a.runStartedAt = runRe ? nowRe : 0; a.decisionHolding = a.unfocusedHold = false;
       a.sleepReason = ''; setPh(a, phaseRe, phaseRe === 'idle' ? nowRe - IDLE_MS : nowRe); a.wake(!canDeferRelayout && !sameStage);
       return;

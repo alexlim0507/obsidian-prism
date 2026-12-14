@@ -24,10 +24,10 @@ function normalizeUrlStrippingParam(rawUrl, ignoredParamLower, fallbackStripRege
 }
 
 function normalizeDocUrlWithoutHashOrTab(rawUrl) {
-  return normalizeUrlStrippingParam(rawUrl, 'tab');
+  return normalizeUrlStrippingParam(normalizeUrlStrippingParam(rawUrl, 'tab'), 'focused');
 }
 
-const SPA_CONV_PATH_RE = /^\/(?:c\/[0-9a-f-]{8,}\/?)?$/i;
+const SPA_CONV_PATH_RE = /^\/(?:c\/(?:[0-9a-f-]|%2b|\+){8,}\/?)?$/i;
 
 export function normalizeSwarmUrlKey(rawUrl) {
   return normalizeUrlStrippingParam(rawUrl, 'conversationid', /([?&])conversationId=[^&#]*(&|$)/gi);
