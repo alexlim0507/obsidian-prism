@@ -1023,7 +1023,7 @@ const findCardForTarget = (t) => {
 if (!t?.closest) return null;
 const qCC = `${S_IBCC},${S_CC}`, c0 = cl(t, S_CC) || qs(cl(t, S_IB), S_CC);
 if (isLmCard(c0)) return c0;
-for (const s of [S_CV, '[data-tiling-pane]', '[data-side-panel-body]']) {
+for (const s of [S_CV, '[data-tiling-pane]', '[data-pane-id]', '[data-side-panel-body]']) {
 const h = cl(t, s), c = h && (s !== S_CV || !cl(h, S_SUB)) ? qs(h, qCC) : null;
 if (isLmCard(c)) return c;
 }
@@ -1035,7 +1035,7 @@ const c = qs(p, qCC); if (isLmCard(c)) return c;
 return null;
 };
 const findConvForTarget = (t, fb = null) => {
-const cv = cl(t, S_CV) || cl(fb, S_CV) || qs(cl(t, '[data-tiling-pane]'), S_CV) || null;
+const cv = cl(t, S_CV) || cl(fb, S_CV) || qs(cl(t, '[data-tiling-pane],[data-pane-id]'), S_CV) || null;
 return isLiveMainConv(cv) ? cv : null;
 };
 const canHopFocus = (target, targetCard, currentCard, cards) => { const fn = getMascotHop()?.shouldTransferMascotFocus; return !isFn(fn) || !!fn({ target, targetCard, currentCard, cards, doc: D })?.allow; };

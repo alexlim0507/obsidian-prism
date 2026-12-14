@@ -855,7 +855,7 @@ states.push([r, run]);
         const dir = selIdx < sbIndex ? 'down' : 'up';
         const vps = AF(qsa(d, S_VP)).filter((vp) => !isSub(vp));
         const matchedVp = curCid ? vps.find((vp) => ga(closestOf(vp, '[data-cascade-id]'), 'data-cascade-id') === curCid) : null;
-        const targets = matchedVp ? [matchedVp] : vps;
+        const targets = vps.length > 1 ? [] : (matchedVp ? [matchedVp] : vps);
         if (isMotionStandardOrUltra()) {
           rmAll(d, '.ag-cs-sidebar-glide-pill');
           const pill = mkOv(d, 'ag-cs-sidebar-glide-pill');

@@ -61,6 +61,9 @@
       const c = v0.closest?.(s);
       if (ok(c)) return { mode: 'conv', root: c, level: lv, wf: true, wg: false };
     }
+    let pane = v0.closest?.('[data-pane-id]');
+    while (pane?.parentElement?.hasAttribute?.('data-pane-id')) pane = pane.parentElement;
+    if (pane && ok(pane.parentElement)) return { mode: 'conv', root: pane.parentElement, level: lv, wf: true, wg: false };
     let p = v0.parentElement;
     if (vs.length > 1) { while (p && p !== d.body && p !== d.documentElement && !vs.every((v) => p.contains?.(v))) p = p.parentElement; }
     else if (p && (ga(p, 'data-ag-cs-conv-seat') === '1' || p.hasAttribute?.('data-tiling-pane')) && ok(p.parentElement)) p = p.parentElement;
@@ -165,7 +168,7 @@
     const { cellWidth: CW, cellHeight: CH } = rc.RIPPLE;
     const dead = () => isD() || st.parked, hasDim = () => sw0 > 0 && sh0 > 0, isPerf = (m = pMode()) => m === 'performance' || m === 'eco', isC = () => st.mode === 'conv';
     const isAB = () => gH(WB) === '1', isPp = () => gH(PP_OPEN) === '1' && (!isC() || isPerf()), isRz = () => gH(RZA) === '1';
-    const isStr = () => isC() && isF(isConvRunning) && !!isConvRunning(true), hP = () => !!(d.hidden || wb || isAB() || isPp() || isWpOn() || (isC() && isCB()));
+    const isStr = () => false, hP = () => !!(d.hidden || wb || isAB() || isPp() || isWpOn() || (isC() && isCB()));
     const hasSz = (c) => !!(c && c.width > 0 && c.height > 0), mOf = (i) => i?.mode, isW = (i) => mOf(i) === 'worker-webgl2', isNo = (i) => mOf(i) === 'none';
     const hasBuf = (c, i) => !!(c && (isW(i) ? i.getBufferSize?.().width > 0 && i.getBufferSize?.().height > 0 : hasSz(c)));
     const hasFSz = () => hasBuf(cv, fl), hasGSz = () => hasBuf(gc, gl), hasAnySz = () => hasFSz() || hasGSz();
@@ -386,8 +389,9 @@
         else { const u = age <= 750 ? 1 : (IDLE_MS - age) / 450; as.f = u * u * (3 - 2 * u) * (aWk && now - aWk < 180 ? cl((now - aWk) / 180, 0.12, 1) : 1); }
       }
       const aRec = !str && amb > 0.001 && as.active && lsa > 0 && now - lsa < IDLE_MS;
+      const cAlive = isC() && !still && amb > 0.001 && !isPerf();
       const busy = !str && !!fl?.busy?.();
-      const need = f1 || !drawn || aSet || (!!gc && amb <= 0.001 && !gZero) || inT || inI || aRec || (!str && !!fl?.needsDraw(aT, still));
+      const need = f1 || !drawn || aSet || (!!gc && amb <= 0.001 && !gZero) || inT || inI || aRec || cAlive || (!str && !!fl?.needsDraw(aT, still));
 
       if (hasAnySz() && need) {
         f1 = false;
@@ -400,7 +404,7 @@
         if (cv && hasFSz()) fl.draw(aT, pal, still);
         drawn = true;
       }
-      if (isD() || hP() || still || noRen() || !(inT || busy || inI || aRec)) enterIdleSleep(); else wake();
+      if (isD() || hP() || still || noRen() || !(inT || busy || inI || aRec || cAlive)) enterIdleSleep(); else wake();
     }
 
     st.wake = wake; st.reclaim = reclaim;
